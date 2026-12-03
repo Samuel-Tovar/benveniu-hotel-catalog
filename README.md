@@ -179,15 +179,35 @@ Se realizaron pruebas funcionales en un teléfono Android: pérdida y recuperaci
 
 ## Capturas de pantalla
 
-Capturas históricas del proyecto (versiones anteriores):
+Capturas reales de la versión final en el dispositivo de pruebas.
 
-![Inicio](screenshots/inicio.png)
+### Acceso y registro
 
-![Habitaciones](screenshots/habitaciones.png)
+Inicio de sesión | Registro
+--- | ---
+<img src="screenshots/login.png" width="260" alt="Inicio de sesión"> | <img src="screenshots/registro.png" width="260" alt="Registro">
 
-![Reservas](screenshots/reservas.png)
+### Inicio y reservas
 
-![Tema claro](screenshots/tema_claro.png)
+Clima de Pereira | Formulario de reserva
+--- | ---
+<img src="screenshots/inicio.png" width="260" alt="Clima de Pereira"> | <img src="screenshots/formulario_reserva.png" width="260" alt="Formulario de reserva">
+
+Calendario | Historial
+--- | ---
+<img src="screenshots/calendario.png" width="260" alt="Calendario"> | <img src="screenshots/historial.png" width="260" alt="Historial">
+
+### Cámara y evidencias
+
+Vista previa | Prueba de cámara
+--- | ---
+<img src="screenshots/camara.png" width="260" alt="Vista previa"> | <img src="screenshots/camara_prueba.png" width="260" alt="Prueba de cámara">
+
+Captura guardada | Galería
+--- | ---
+<img src="screenshots/captura_fotografica.png" width="260" alt="Captura guardada"> | <img src="screenshots/evidencias.png" width="260" alt="Galería">
+
+Las capturas no sustituyen las pruebas de sincronización, persistencia ni respuesta del sensor.
 
 ## Limitaciones conocidas
 
