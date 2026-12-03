@@ -3,7 +3,8 @@ package com.example.hotelcatalog.data
 
 class HotelRepository(
     private val habitacionDao: HabitacionDao,
-    private val reservaDao: ReservaDao
+    private val reservaDao: ReservaDao,
+    private val usuarioId: String
 ) {
     // HABITACIONES
 
@@ -23,25 +24,25 @@ class HotelRepository(
 
     // RESERVAS
 
-    val reservas = reservaDao.obtenerReservas()
+    val reservas = reservaDao.obtenerReservas(usuarioId)
 
     suspend fun obtenerReserva(id: Int): ReservaEntity? {
-        return reservaDao.obtenerPorId(id)
+        return reservaDao.obtenerPorId(id, usuarioId)
     }
 
     suspend fun insertarReserva(reserva: ReservaEntity) {
-        reservaDao.insertar(reserva)
+        reservaDao.insertar(reserva.copy(usuarioId = usuarioId))
     }
 
     suspend fun actualizarReserva(reserva: ReservaEntity) {
-        reservaDao.actualizar(reserva)
+        reservaDao.actualizar(reserva.id, usuarioId, reserva.habitacionId, reserva.nombreHuesped, reserva.fechaEntrada, reserva.fechaSalida, reserva.estado)
     }
 
     suspend fun eliminarReserva(reserva: ReservaEntity) {
-        reservaDao.eliminar(reserva)
+        reservaDao.eliminar(reserva.id, usuarioId)
     }
 
     suspend fun cambiarEstadoReserva(id: Int, estado: String) {
-        reservaDao.cambiarEstado(id, estado)
+        reservaDao.cambiarEstado(id, estado, usuarioId)
     }
 }

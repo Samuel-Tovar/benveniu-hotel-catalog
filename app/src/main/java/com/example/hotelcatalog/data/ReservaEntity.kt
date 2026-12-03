@@ -25,5 +25,7 @@ data class ReservaEntity(
     val nombreHuesped: String,
     val fechaEntrada: String,
     val fechaSalida: String,
-    val estado: String = "Activa"
+    val estado: String = "Activa",
+    @androidx.room.ColumnInfo(defaultValue = "'huesped1'")
+    val usuarioId: String = "huesped1"
 )

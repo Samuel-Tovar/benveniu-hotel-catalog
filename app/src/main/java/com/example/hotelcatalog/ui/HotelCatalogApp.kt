@@ -72,7 +72,9 @@ import com.example.hotelcatalog.util.*
 
 @Composable
 fun HotelCatalogApp(
-    hotelViewModel: HotelViewModel
+    hotelViewModel: HotelViewModel,
+    usuarioId: String,
+    onCerrarSesion: () -> Unit
 ) {
 
     val temaSistemaOscuro = isSystemInDarkTheme()
@@ -89,6 +91,8 @@ fun HotelCatalogApp(
         BenveniuHotelApp(
             temaOscuro = temaOscuro,
             hotelViewModel = hotelViewModel,
+            usuarioId = usuarioId,
+            onCerrarSesion = onCerrarSesion,
 
             onCambiarTema = {
                 temaOscuro = !temaOscuro
@@ -106,7 +110,9 @@ fun HotelCatalogApp(
 fun BenveniuHotelApp(
     temaOscuro: Boolean,
     hotelViewModel: HotelViewModel,
-    onCambiarTema: () -> Unit
+    onCambiarTema: () -> Unit,
+    usuarioId: String,
+    onCerrarSesion: () -> Unit
 ) {
 
     val navController = rememberNavController()
@@ -395,7 +401,7 @@ fun BenveniuHotelApp(
 
                         Text(
                             text =
-                                "Luxury Room Collection",
+                                if (usuarioId == "huesped1") "Huésped 1" else "Huésped 2",
 
                             style =
                                 MaterialTheme.typography.bodyMedium,
@@ -410,6 +416,9 @@ fun BenveniuHotelApp(
                     // BOTÓN CAMBIAR TEMA
                     // =================================================
 
+                    TextButton(onClick = onCerrarSesion) {
+                        Text("Salir", color = MaterialTheme.colorScheme.onPrimary)
+                    }
                     Button(
                         onClick =
                             onCambiarTema,
