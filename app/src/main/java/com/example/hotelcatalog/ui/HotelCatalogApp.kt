@@ -343,6 +343,14 @@ fun BenveniuHotelApp(
     // SCAFFOLD PRINCIPAL
     // =================================================
 
+    val ocupado by hotelViewModel.ocupado.collectAsState()
+    val errorRed by hotelViewModel.error.collectAsState()
+    if (errorRed != null) {
+        AlertDialog(onDismissRequest = { hotelViewModel.limpiarError() }, title = { Text("Error de conexión") }, text = { Text(errorRed.orEmpty()) }, confirmButton = { TextButton(onClick = { hotelViewModel.sincronizar() }) { Text("Actualizar") } }, dismissButton = { TextButton(onClick = { hotelViewModel.limpiarError() }) { Text("Cerrar") } })
+    }
+    if (ocupado) {
+        AlertDialog(onDismissRequest = {}, title = { Text("Conectando con el servidor") }, text = { androidx.compose.material3.LinearProgressIndicator(modifier = Modifier.fillMaxWidth()) }, confirmButton = {})
+    }
     Scaffold(
 
         containerColor =
@@ -354,6 +362,8 @@ fun BenveniuHotelApp(
         // =================================================
 
         topBar = {
+            Column {
+                TextButton(onClick = { hotelViewModel.sincronizar() }, enabled = !ocupado) { Text("Actualizar reservas") }
 
             Surface(
                 color =
@@ -454,7 +464,8 @@ fun BenveniuHotelApp(
                     }
                 }
             }
-        },
+        }
+            },
 
 
         // =================================================

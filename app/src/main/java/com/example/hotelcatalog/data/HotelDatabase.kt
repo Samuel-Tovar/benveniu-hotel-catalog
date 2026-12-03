@@ -11,7 +11,7 @@ import androidx.room.RoomDatabase
         HabitacionEntity::class,
         ReservaEntity::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = false
 )
 abstract class HotelDatabase : RoomDatabase() {
@@ -33,6 +33,10 @@ abstract class HotelDatabase : RoomDatabase() {
                 ).addMigrations(object : androidx.room.migration.Migration(1, 2) {
                     override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
                         db.execSQL("ALTER TABLE reservas ADD COLUMN usuarioId TEXT NOT NULL DEFAULT 'huesped1'")
+                    }
+                }, object : androidx.room.migration.Migration(2, 3) {
+                    override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                        db.execSQL("ALTER TABLE reservas ADD COLUMN remotoId TEXT")
                     }
                 }).build()
 

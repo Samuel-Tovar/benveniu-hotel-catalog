@@ -10,6 +10,9 @@ import com.example.hotelcatalog.data.ReservaEntity
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.CancellationException
 
 class HotelViewModel(
     private val repository: HotelRepository
@@ -77,6 +80,22 @@ class HotelViewModel(
         }
     }
 
+    private val _ocupado = MutableStateFlow(false)
+    val ocupado = _ocupado.asStateFlow()
+    private val _error = MutableStateFlow<String?>(null)
+    val error = _error.asStateFlow()
+    fun limpiarError() { _error.value = null }
+    private fun operacion(bloque: suspend () -> Unit) {
+        if (_ocupado.value) return
+        _ocupado.value = true
+        _error.value = null
+        viewModelScope.launch {
+            try { bloque() } catch (e: CancellationException) { throw e } catch (e: Exception) {
+                _error.value = "No se pudo completar la operación. Comprueba la conexión y actualiza las reservas antes de reintentar."
+            } finally { _ocupado.value = false }
+        }
+    }
+    fun sincronizar() = operacion { repository.sincronizar() }
     // RESERVAS
 
     val reservas = repository.reservas.stateIn(
@@ -86,25 +105,25 @@ class HotelViewModel(
     )
 
     fun insertarReserva(reserva: ReservaEntity) {
-        viewModelScope.launch {
+        operacion {
             repository.insertarReserva(reserva)
         }
     }
 
     fun actualizarReserva(reserva: ReservaEntity) {
-        viewModelScope.launch {
+        operacion {
             repository.actualizarReserva(reserva)
         }
     }
 
     fun eliminarReserva(reserva: ReservaEntity) {
-        viewModelScope.launch {
+        operacion {
             repository.eliminarReserva(reserva)
         }
     }
 
     fun cambiarEstadoReserva(id: Int, estado: String) {
-        viewModelScope.launch {
+        operacion {
             repository.cambiarEstadoReserva(id, estado)
         }
     }
