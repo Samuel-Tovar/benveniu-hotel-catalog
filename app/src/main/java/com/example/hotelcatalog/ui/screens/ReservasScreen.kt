@@ -83,6 +83,11 @@ fun ReservasScreen(
 ) {
 
 
+    var evidencia by remember { mutableStateOf<ReservaEntity?>(null) }
+    evidencia?.let { reserva ->
+        com.example.hotelcatalog.camera.EvidenciaDialog(reserva) { evidencia = null }
+    }
+
     // =================================================
     // HABITACIONES RESERVADAS
     // =================================================
@@ -498,6 +503,9 @@ fun ReservasScreen(
                         },
                         mostrarBotonReserva = !mostrarHistorial
                     )
+                    TextButton(onClick = { evidencia = reserva }, modifier = Modifier.fillMaxWidth()) {
+                        Text("Evidencias fotográficas")
+                    }
                 }
             }
         }
