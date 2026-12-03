@@ -84,6 +84,15 @@ fun HotelCatalogApp(
     }
 
 
+    var automatico by remember { mutableStateOf(false) }
+    val luz = com.example.hotelcatalog.sensors.rememberSensorReading(android.hardware.Sensor.TYPE_LIGHT)
+    val lux = luz.values.firstOrNull()
+    LaunchedEffect(automatico, lux) {
+        if (automatico && lux != null) {
+            if (lux < 50f) temaOscuro = true
+            else if (lux > 150f) temaOscuro = false
+        }
+    }
     HotelCatalogTheme(
         darkTheme = temaOscuro
     ) {
@@ -94,7 +103,11 @@ fun HotelCatalogApp(
             usuarioId = usuarioId,
             onCerrarSesion = onCerrarSesion,
 
+            modoAutomatico = automatico,
+            sensorDisponible = luz.available,
+            onModoAutomatico = { automatico = !automatico },
             onCambiarTema = {
+                automatico = false
                 temaOscuro = !temaOscuro
             }
         )
@@ -111,6 +124,9 @@ fun BenveniuHotelApp(
     temaOscuro: Boolean,
     hotelViewModel: HotelViewModel,
     onCambiarTema: () -> Unit,
+    modoAutomatico: Boolean,
+    sensorDisponible: Boolean,
+    onModoAutomatico: () -> Unit,
     usuarioId: String,
     onCerrarSesion: () -> Unit
 ) {
@@ -363,7 +379,12 @@ fun BenveniuHotelApp(
 
         topBar = {
             Column {
-                TextButton(onClick = { hotelViewModel.sincronizar() }, enabled = !ocupado) { Text("Actualizar reservas") }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    TextButton(onClick = { hotelViewModel.sincronizar() }, enabled = !ocupado) { Text("Actualizar reservas") }
+                    TextButton(onClick = onModoAutomatico, enabled = sensorDisponible) {
+                        Text(if (!sensorDisponible) "Sin sensor de luz" else if (modoAutomatico) "Auto: sí" else "Auto: no")
+                    }
+                }
 
             Surface(
                 color =

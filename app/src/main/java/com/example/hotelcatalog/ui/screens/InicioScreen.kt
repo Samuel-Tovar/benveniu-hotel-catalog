@@ -87,7 +87,7 @@ fun InicioScreen(
         verticalArrangement =
             Arrangement.spacedBy(18.dp)
     ) {
-
+        item { ClimaCard() }
 
         // =================================================
         // PRESENTACIÓN
