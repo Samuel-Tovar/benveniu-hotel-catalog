@@ -9,15 +9,17 @@ import androidx.room.RoomDatabase
 @Database(
     entities = [
         HabitacionEntity::class,
-        ReservaEntity::class
+        ReservaEntity::class,
+        UsuarioEntity::class
     ],
-    version = 3,
+    version = 4,
     exportSchema = false
 )
 abstract class HotelDatabase : RoomDatabase() {
 
     abstract fun habitacionDao(): HabitacionDao
     abstract fun reservaDao(): ReservaDao
+    abstract fun usuarioDao(): UsuarioDao
 
     companion object {
 
@@ -37,6 +39,11 @@ abstract class HotelDatabase : RoomDatabase() {
                 }, object : androidx.room.migration.Migration(2, 3) {
                     override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
                         db.execSQL("ALTER TABLE reservas ADD COLUMN remotoId TEXT")
+                    }
+                }, object : androidx.room.migration.Migration(3, 4) {
+                    override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                        db.execSQL("CREATE TABLE IF NOT EXISTS usuarios (id TEXT NOT NULL PRIMARY KEY, nombre TEXT NOT NULL, apellido TEXT NOT NULL, email TEXT NOT NULL, sal TEXT NOT NULL, hash TEXT NOT NULL)")
+                        db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_usuarios_email ON usuarios (email)")
                     }
                 }).build()
 

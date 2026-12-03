@@ -74,7 +74,8 @@ import com.example.hotelcatalog.util.*
 fun HotelCatalogApp(
     hotelViewModel: HotelViewModel,
     usuarioId: String,
-    onCerrarSesion: () -> Unit
+    onCerrarSesion: () -> Unit,
+    nombreUsuario: String = "Huésped"
 ) {
 
     val temaSistemaOscuro = isSystemInDarkTheme()
@@ -102,6 +103,7 @@ fun HotelCatalogApp(
             hotelViewModel = hotelViewModel,
             usuarioId = usuarioId,
             onCerrarSesion = onCerrarSesion,
+            nombreUsuario = nombreUsuario,
 
             modoAutomatico = automatico,
             sensorDisponible = luz.available,
@@ -128,7 +130,8 @@ fun BenveniuHotelApp(
     sensorDisponible: Boolean,
     onModoAutomatico: () -> Unit,
     usuarioId: String,
-    onCerrarSesion: () -> Unit
+    onCerrarSesion: () -> Unit,
+    nombreUsuario: String = "Huésped"
 ) {
 
     val navController = rememberNavController()
@@ -432,7 +435,7 @@ fun BenveniuHotelApp(
 
                         Text(
                             text =
-                                if (usuarioId == "huesped1") "Huésped 1" else "Huésped 2",
+                                nombreUsuario,
 
                             style =
                                 MaterialTheme.typography.bodyMedium,
